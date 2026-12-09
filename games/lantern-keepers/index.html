@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Keepers</title>
+<meta name="claude:search" content="Lantern Keepers is a browser tower defense game set on a night marsh. Fog creatures creep along a winding boardwalk toward a lighthouse while the player builds lanterns, bells, frost braziers and harpoons beside the path, upgrades them and calls fifteen waves. Hand-drawn glowing sprites on a dark green marsh, playable with mouse, touch or keyboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: a quiet, warm night game; few words, glowing things.
+   IDEA: a lighthouse keeper's station on a night marsh: the board is the window, the tray is the keeper's shelf of lamps.
+   PICTURE: the marsh board itself fills the first screen; the tray icons are drawn by the same code as the sprites.
+   COLOUR and TYPE: marsh green night #10261f, reed #2b4a3b, lantern light #ffd36b, fog lilac #c9c2f2; Young Serif + Atkinson Hyperlegible.
+   LAYOUT: thin title row with the three counters, board full width up to 1100px, tray below; stacks on phones. */
+:root{color-scheme:dark;--bg:#0c1f19;--panel:#15332a;--line:#2b4a3b;--ink:#eef3ea;--soft:#a9c2b3;--lamp:#ffd36b;--fog:#c9c2f2;--bad:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#1d4636,transparent),var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(3vw,12px) 28px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
+h1{font:400 clamp(28px,4vw,40px)/1.05 "Young Serif",Georgia,serif;margin:0;color:var(--lamp);text-shadow:0 0 18px rgba(255,211,107,.35)}
+h1 small{display:block;font:15px/1.4 "Atkinson Hyperlegible",sans-serif;color:var(--soft);text-shadow:none;margin-top:4px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 14px;min-width:92px}
+.stat b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.stat.hurt{animation:hurt .5s}
+@keyframes hurt{30%{background:#5a2620;border-color:var(--bad)}}
+.board{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.04);background:#0e271f;aspect-ratio:16/10}
+#stage{position:absolute;inset:0}
+.over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,20,16,.72);backdrop-filter:blur(2px);padding:16px;z-index:2}
+.over[hidden]{display:none}
+.card{max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.card h2{font:400 30px/1.1 "Young Serif",Georgia,serif;margin:0 0 8px;color:var(--lamp)}
+.card p{margin:0 0 10px;color:var(--soft)}
+.card ul{text-align:left;margin:0 0 16px;padding-left:20px;color:var(--ink)}
+.tray{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:6px 12px}
+button:hover{border-color:#4d7a63}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.tw{display:grid;justify-items:center;gap:2px;padding:8px 4px 6px;position:relative}
+.tw img{width:52px;height:52px}
+.tw .n{font-size:14px;font-weight:700;line-height:1.15;text-align:center}
+.tw .c{font-size:13px;color:var(--lamp);font-variant-numeric:tabular-nums}
+.tw kbd{position:absolute;top:4px;left:7px;font:12px/1 inherit;color:var(--soft)}
+.tw[aria-pressed=true]{background:#2a4c3c;border-color:var(--lamp);box-shadow:0 0 0 1px var(--lamp),0 0 18px rgba(255,211,107,.25)}
+.tw.poor .c{color:var(--bad)}
+.side{display:grid;gap:8px;align-content:start}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>button{flex:1 1 auto}
+.go{background:#3d5f2f;border-color:#6d9a4f;font-weight:700}
+.go:hover{background:#4a7139}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:118px}
+.info h3{margin:0 0 2px;font:400 19px/1.2 "Young Serif",Georgia,serif;color:var(--lamp)}
+.info p{margin:0 0 6px;color:var(--soft);font-size:14px}
+.nums{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.nums b{color:var(--ink)}
+.preview{font-size:14px;color:var(--soft)}
+.preview b{color:var(--fog)}
+.msg{min-height:24px;margin:10px 2px 0;color:var(--soft);font-size:15px}
+.msg.warn{color:var(--bad)}
+.keys{color:var(--soft);font-size:13px;margin-top:6px}
+@media(max-width:760px){.over{position:fixed;overflow:auto}.tray{grid-template-columns:minmax(0,1fr)}.stat{min-width:0;padding:4px 10px}.stat b{font-size:19px}}
+@media(max-width:420px){.tw img{width:40px;height:40px}.tw .n{font-size:13px}.keys{display:none}}
+@media(prefers-reduced-motion:reduce){.stat.hurt{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Lantern Keepers<small>Keep the lighthouse lit through fifteen waves of marsh fog.</small></h1>
+    <div class="stats" aria-live="polite">
+      <div class="stat" id="s-lives"><b id="lives">20</b><span>lives</span></div>
+      <div class="stat"><b id="gold">130</b><span>gold</span></div>
+      <div class="stat"><b id="wave">0 / 15</b><span>wave</span></div>
+    </div>
+  </header>
+
+  <div class="board">
+    <div id="stage" aria-label="Game board"></div>
+    <div class="over" id="intro">
+      <div class="card">
+        <h2>Night falls on the marsh</h2>
+        <p>Fog creatures follow the boardwalk to the lighthouse. Each one that reaches it costs you lives.</p>
+        <ul>
+          <li>Pick a lamp from the shelf, then click a grass tile to build it.</li>
+          <li>Click a built lamp to upgrade it, sell it or change its target.</li>
+          <li>Send the next wave when you are ready. Sending it early pays a bonus.</li>
+        </ul>
+        <button class="go" id="begin">Light the lanterns</button>
+      </div>
+    </div>
+    <div class="over" id="end" hidden>
+      <div class="card">
+        <h2 id="end-title">The lighthouse stands</h2>
+        <p id="end-text"></p>
+        <button class="go" id="again">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tray">
+    <div class="shelf" id="shelf" role="group" aria-label="Lamps to build"></div>
+    <div class="side">
+      <div class="row">
+        <button class="go" id="send">Send wave 1</button>
+        <button id="speed" aria-label="Game speed">Speed 1×</button>
+        <button id="pause">Pause</button>
+      </div>
+      <div class="info" id="info"></div>
+    </div>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <p class="keys">Keys: 1–4 pick a lamp · Esc cancel · Space send wave · F speed · P pause · U upgrade · S sell · T target</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.min.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

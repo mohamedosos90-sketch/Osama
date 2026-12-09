@@ -1,0 +1,286 @@
+{
+  "start_gold": 130,
+  "tower": {
+    "cost": 50,
+    "dps": 12.8
+  },
+  "kill_zone": 5.2,
+  "efficiency": 0.8,
+  "waves": [
+    {
+      "groups": [
+        {
+          "hp": 30,
+          "count": 8,
+          "spacing": 1.1,
+          "speed": 1,
+          "bounty": 5,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 20
+    },
+    {
+      "groups": [
+        {
+          "hp": 34,
+          "count": 12,
+          "spacing": 0.9,
+          "speed": 1,
+          "bounty": 5,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 25
+    },
+    {
+      "groups": [
+        {
+          "hp": 39,
+          "count": 8,
+          "spacing": 0.9,
+          "speed": 1,
+          "bounty": 6,
+          "armor": 0
+        },
+        {
+          "hp": 23,
+          "count": 6,
+          "spacing": 0.5,
+          "speed": 2,
+          "bounty": 4,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 30
+    },
+    {
+      "groups": [
+        {
+          "hp": 27,
+          "count": 14,
+          "spacing": 0.45,
+          "speed": 2,
+          "bounty": 5,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 35
+    },
+    {
+      "groups": [
+        {
+          "hp": 51,
+          "count": 10,
+          "spacing": 0.8,
+          "speed": 1,
+          "bounty": 6,
+          "armor": 0
+        },
+        {
+          "hp": 135,
+          "count": 3,
+          "spacing": 2,
+          "speed": 0.7,
+          "bounty": 11,
+          "armor": 0.4166666666666667
+        }
+      ],
+      "clear_bonus": 40
+    },
+    {
+      "groups": [
+        {
+          "hp": 17,
+          "count": 30,
+          "spacing": 0.2,
+          "speed": 1.3333333333333333,
+          "bounty": 1,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 45
+    },
+    {
+      "groups": [
+        {
+          "hp": 176,
+          "count": 6,
+          "spacing": 1.4,
+          "speed": 0.7,
+          "bounty": 12,
+          "armor": 0.4166666666666667
+        },
+        {
+          "hp": 40,
+          "count": 8,
+          "spacing": 0.5,
+          "speed": 2,
+          "bounty": 5,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 50
+    },
+    {
+      "groups": [
+        {
+          "hp": 60,
+          "count": 10,
+          "spacing": 0.8,
+          "speed": 1.25,
+          "bounty": 8,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 55
+    },
+    {
+      "groups": [
+        {
+          "hp": 86,
+          "count": 16,
+          "spacing": 0.6,
+          "speed": 1,
+          "bounty": 7,
+          "armor": 0
+        },
+        {
+          "hp": 26,
+          "count": 25,
+          "spacing": 0.2,
+          "speed": 1.3333333333333333,
+          "bounty": 1,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 60
+    },
+    {
+      "groups": [
+        {
+          "hp": 98,
+          "count": 8,
+          "spacing": 1,
+          "speed": 1,
+          "bounty": 7,
+          "armor": 0
+        },
+        {
+          "hp": 2114,
+          "count": 1,
+          "spacing": 1,
+          "speed": 0.5,
+          "bounty": 87,
+          "armor": 0.3333333333333333
+        }
+      ],
+      "clear_bonus": 65
+    },
+    {
+      "groups": [
+        {
+          "hp": 89,
+          "count": 12,
+          "spacing": 0.6,
+          "speed": 1.25,
+          "bounty": 9,
+          "armor": 0
+        },
+        {
+          "hp": 297,
+          "count": 6,
+          "spacing": 1.2,
+          "speed": 0.7,
+          "bounty": 14,
+          "armor": 0.4166666666666667
+        }
+      ],
+      "clear_bonus": 70
+    },
+    {
+      "groups": [
+        {
+          "hp": 76,
+          "count": 24,
+          "spacing": 0.35,
+          "speed": 2,
+          "bounty": 6,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 75
+    },
+    {
+      "groups": [
+        {
+          "hp": 43,
+          "count": 40,
+          "spacing": 0.15,
+          "speed": 1.3333333333333333,
+          "bounty": 2,
+          "armor": 0
+        },
+        {
+          "hp": 116,
+          "count": 14,
+          "spacing": 0.6,
+          "speed": 1.25,
+          "bounty": 10,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 80
+    },
+    {
+      "groups": [
+        {
+          "hp": 439,
+          "count": 10,
+          "spacing": 1,
+          "speed": 0.7,
+          "bounty": 15,
+          "armor": 0.4166666666666667
+        },
+        {
+          "hp": 165,
+          "count": 16,
+          "spacing": 0.5,
+          "speed": 1,
+          "bounty": 8,
+          "armor": 0
+        }
+      ],
+      "clear_bonus": 85
+    },
+    {
+      "groups": [
+        {
+          "hp": 150,
+          "count": 14,
+          "spacing": 0.6,
+          "speed": 1.25,
+          "bounty": 10,
+          "armor": 0
+        },
+        {
+          "hp": 113,
+          "count": 16,
+          "spacing": 0.4,
+          "speed": 2,
+          "bounty": 7,
+          "armor": 0
+        },
+        {
+          "hp": 4070,
+          "count": 2,
+          "spacing": 10,
+          "speed": 0.5,
+          "bounty": 102,
+          "armor": 0.3333333333333333
+        }
+      ],
+      "clear_bonus": 90
+    }
+  ]
+}

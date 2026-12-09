@@ -1,0 +1,6 @@
+{
+  "name": "lantern-keepers",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "sim": "node sim.js" }
+}
